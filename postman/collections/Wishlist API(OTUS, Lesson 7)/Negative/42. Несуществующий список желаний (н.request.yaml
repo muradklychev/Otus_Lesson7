@@ -1,0 +1,21 @@
+$kind: http-request
+name: 42. Несуществующий список желаний (негативный)
+description: "Запрос к несуществующему UUID. Фактическое поведение: 401 (ожидался 404 Not Found, замечание зафиксировано в отчёте)."
+url: "{{baseUrl}}/api/wishlists/00000000-0000-0000-0000-000000000000"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 401 для несуществующего UUID', () => {
+          pm.response.to.have.status(401);
+      });
+
+      pm.test('Тело ответа не раскрывает внутренние детали', () => {
+          const body = pm.response.text();
+          pm.expect(body).to.not.include('Exception');
+          pm.expect(body).to.not.include('stackTrace');
+      });
+    language: text/javascript
+order: 3000

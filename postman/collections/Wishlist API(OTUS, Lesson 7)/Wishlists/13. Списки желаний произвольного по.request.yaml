@@ -1,0 +1,19 @@
+$kind: http-request
+name: 13. Списки желаний произвольного пользователя по userId (позитивный)
+description: Получение списков желаний пользователя по его userId.
+url: "{{baseUrl}}/api/wishlists/user/{{userId}}"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 200', () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Ответ не пустой', () => {
+          pm.expect(pm.response.text().length).to.be.above(0);
+      });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,43 @@
+$kind: http-request
+name: 10. Создание списка желаний (позитивный)
+description: Создание списка желаний для текущего пользователя. `wishListId` и `userId` сохраняются в окружение.
+url: "{{baseUrl}}/api/wishlists"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "HW Тест-список",
+      "description": "Список создан автотестом Postman"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 200', () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Тело ответа содержит поля id, title, owner', () => {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('id');
+          pm.expect(body).to.have.property('title', 'HW Тест-список');
+          pm.expect(body.owner).to.have.property('username');
+      });
+
+      pm.test('id имеет формат валидного UUID', () => {
+          const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+          pm.expect(pm.response.json().id).to.match(uuid);
+      });
+
+      pm.test('gifts является пустым массивом', () => {
+          pm.expect(pm.response.json().gifts).to.eql([]);
+      });
+
+      // Сохраняем идентификаторы для последующих запросов
+      pm.environment.set('wishListId', pm.response.json().id);
+      pm.environment.set('userId', pm.response.json().owner.id);
+    language: text/javascript
+order: 1000

@@ -1,0 +1,27 @@
+$kind: http-request
+name: 05. Авторизация с неверным паролем (негативный)
+description: "Неверный пароль. Фактическое поведение API: 403 (по REST-практике ожидался 401 Unauthorized, замечание зафиксировано в отчёте)."
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "{{regUsername}}",
+      "password": "wrong_password"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 403 при неверном пароле', () => {
+          pm.response.to.have.status(403);
+      });
+
+      pm.test('Тело ответа не содержит токен', () => {
+          const body = pm.response.text();
+          pm.expect(body).to.not.include('token');
+      });
+    language: text/javascript
+order: 5000

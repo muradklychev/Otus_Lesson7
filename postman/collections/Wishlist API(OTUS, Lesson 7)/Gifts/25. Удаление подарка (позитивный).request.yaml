@@ -1,0 +1,14 @@
+$kind: http-request
+description: Удаление подарка.
+url: "{{baseUrl}}/api/gifts/{{giftId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 2xx при удалении', () => {
+          pm.expect(pm.response.code).to.be.within(200, 299);
+      });
+    language: text/javascript
+order: 6000

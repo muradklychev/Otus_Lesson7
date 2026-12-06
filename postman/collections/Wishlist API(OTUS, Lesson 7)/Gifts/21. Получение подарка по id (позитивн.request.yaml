@@ -1,0 +1,21 @@
+$kind: http-request
+name: 21. Получение подарка по id (позитивный)
+description: Получение подарка по идентификатору.
+url: "{{baseUrl}}/api/gifts/{{giftId}}"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 200', () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Подарок соответствует созданному', () => {
+          const body = pm.response.json();
+          pm.expect(body.id).to.eql(pm.environment.get('giftId'));
+          pm.expect(body.name).to.eql('HW Подарок');
+      });
+    language: text/javascript
+order: 2000

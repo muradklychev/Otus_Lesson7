@@ -1,0 +1,22 @@
+$kind: http-request
+name: 03. Регистрация без обязательного поля password (негативный)
+description: Отсутствует обязательное поле password. Ожидается 4xx.
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "hw_nopass",
+      "email": "hw_nopass@test.ru"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 403 при отсутствии password', () => {
+          pm.response.to.have.status(403);
+      });
+    language: text/javascript
+order: 3000

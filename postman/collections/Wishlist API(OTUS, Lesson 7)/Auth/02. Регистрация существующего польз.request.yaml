@@ -1,0 +1,27 @@
+$kind: http-request
+name: 02. Регистрация существующего пользователя (негативный)
+description: "Повторная регистрация того же пользователя. Фактическое поведение API: 401 (по REST-практике ожидался 409 Conflict, замечание зафиксировано в отчёте)."
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "{{regUsername}}",
+      "email": "{{regEmail}}",
+      "password": "{{regPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 401 при повторной регистрации', () => {
+          pm.response.to.have.status(401);
+      });
+
+      pm.test('Тело ответа не пустое', () => {
+          pm.expect(pm.response.text().length).to.be.above(0);
+      });
+    language: text/javascript
+order: 2000

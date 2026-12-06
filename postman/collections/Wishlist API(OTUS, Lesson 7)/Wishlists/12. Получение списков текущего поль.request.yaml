@@ -1,0 +1,22 @@
+$kind: http-request
+name: 12. Получение списков текущего пользователя (позитивный)
+description: Получение всех списков желаний текущего пользователя.
+url: "{{baseUrl}}/api/wishlists"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 200', () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Ответ содержит созданный список (по id)', () => {
+          const body = pm.response.json();
+          // API может вернуть как массив, так и одиночный объект
+          const list = Array.isArray(body) ? body : [body];
+          pm.expect(list.some(w => w.id === pm.environment.get('wishListId'))).to.be.true;
+      });
+    language: text/javascript
+order: 3000

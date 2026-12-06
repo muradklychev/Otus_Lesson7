@@ -1,0 +1,15 @@
+$kind: http-request
+name: 26. Подарок после удаления недоступен (негативный)
+description: После удаления подарок не должен возвращаться (404 или 4xx).
+url: "{{baseUrl}}/api/gifts/{{giftId}}"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 401 при обращении к удалённому подарку', () => {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 7000

@@ -1,0 +1,15 @@
+$kind: http-request
+name: 43. Некорректный формат id (негативный)
+description: "id, не соответствующий формату UUID. Фактическое поведение: 403 (ожидался 400 Bad Request, замечание зафиксировано в отчёте)."
+url: "{{baseUrl}}/api/wishlists/not-a-uuid"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 4xx при некорректном id', () => {
+          pm.expect(pm.response.code).to.be.within(400, 499);
+      });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,23 @@
+$kind: http-request
+name: 45. Создание подарка в несуществующем списке (негативный)
+description: "Попытка создать подарок в несуществующем списке. Фактическое поведение: 401 (ожидался 404, замечание зафиксировано в отчёте)."
+url: "{{baseUrl}}/api/gifts/wishlist/00000000-0000-0000-0000-000000000000"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Подарок-сирота",
+      "price": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 401 при создании подарка в несуществующем списке', () => {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 6000

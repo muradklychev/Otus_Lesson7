@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: 1916e5b4-7276-4e1b-8ba5-0fdc4bbe98e5
+
+localResources:
+  environments: []
+
+cloudResources:
+  collections:
+    ../postman/collections/Wishlist API(OTUS, Lesson 7): a83dda41-f65f-4bff-a3f3-2627ef9a21af

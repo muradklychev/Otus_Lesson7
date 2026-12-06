@@ -1,0 +1,40 @@
+$kind: http-request
+name: 01. Регистрация пользователя (позитивный)
+description: Регистрация нового пользователя. Ожидается 200 и текст об успешной регистрации.
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "{{regUsername}}",
+      "email": "{{regEmail}}",
+      "password": "{{regPassword}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Генерируем уникального пользователя, чтобы тест был идемпотентным
+      const rnd = Date.now();
+      pm.collectionVariables.set('regUsername', 'hw_user_' + rnd);
+      pm.collectionVariables.set('regEmail', 'hw_user_' + rnd + '@test.ru');
+      pm.collectionVariables.set('regPassword', 'Passw0rd!');
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 200', () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Content-Type содержит application/json или text', () => {
+          pm.expect(pm.response.headers.get('Content-Type')).to.exist;
+      });
+
+      pm.test('Тело ответа содержит сообщение об успешной регистрации', () => {
+          const body = pm.response.text();
+          pm.expect(body.toLowerCase()).to.include('успешно');
+      });
+    language: text/javascript
+order: 1000

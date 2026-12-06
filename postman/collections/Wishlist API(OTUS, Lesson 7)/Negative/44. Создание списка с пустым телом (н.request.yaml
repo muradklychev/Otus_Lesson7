@@ -1,0 +1,19 @@
+$kind: http-request
+name: 44. Создание списка с пустым телом (негативный)
+description: "POST без тела запроса: сервер должен вернуть 4xx, а не создать пустой список."
+url: "{{baseUrl}}/api/wishlists"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 403 при пустом теле', () => {
+          pm.response.to.have.status(403);
+      });
+    language: text/javascript
+order: 5000

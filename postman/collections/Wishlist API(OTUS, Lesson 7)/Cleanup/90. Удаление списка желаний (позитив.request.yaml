@@ -1,0 +1,19 @@
+$kind: http-request
+name: 90. Удаление списка желаний (позитивный)
+description: Удаление тестового списка желаний (очистка данных после прогона).
+url: "{{baseUrl}}/api/wishlists/{{wishListId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 2xx при удалении', () => {
+          pm.expect(pm.response.code).to.be.within(200, 299);
+      });
+
+      // Чистим переменные окружения
+      pm.environment.set('wishListId', '');
+      pm.environment.set('giftId', '');
+    language: text/javascript
+order: 1000

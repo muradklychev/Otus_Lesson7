@@ -1,0 +1,21 @@
+$kind: http-request
+name: 11. Получение списка желаний по id (позитивный)
+description: Получение списка желаний по идентификатору.
+url: "{{baseUrl}}/api/wishlists/{{wishListId}}"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 200', () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Тело ответа соответствует созданному списку', () => {
+          const body = pm.response.json();
+          pm.expect(body.id).to.eql(pm.environment.get('wishListId'));
+          pm.expect(body.title).to.eql('HW Тест-список');
+      });
+    language: text/javascript
+order: 2000

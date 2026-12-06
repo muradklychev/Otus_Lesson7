@@ -1,0 +1,29 @@
+$kind: http-request
+name: 14. Обновление списка желаний (позитивный)
+description: Обновление заголовка и описания списка желаний.
+url: "{{baseUrl}}/api/wishlists/{{wishListId}}"
+method: PUT
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "HW Тест-список (обновлён)",
+      "description": "Обновлено автотестом"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 200', () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Изменённые поля применились', () => {
+          const body = pm.response.json();
+          pm.expect(body.title).to.eql('HW Тест-список (обновлён)');
+          pm.expect(body.description).to.eql('Обновлено автотестом');
+      });
+    language: text/javascript
+order: 5000

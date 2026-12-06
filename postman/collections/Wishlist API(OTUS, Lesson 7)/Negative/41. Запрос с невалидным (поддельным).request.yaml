@@ -1,0 +1,15 @@
+$kind: http-request
+name: 41. Запрос с невалидным (поддельным) токеном (негативный)
+description: Поддельный JWT-токен должен отклоняться с 401.
+url: "{{baseUrl}}/api/wishlists"
+method: GET
+headers:
+  Authorization: "{{bearer_token_0ocl}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 401 при невалидном токене', () => {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 2000

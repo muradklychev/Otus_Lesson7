@@ -2,8 +2,7 @@
   "info": {
     "_postman_id": "b2c3d4e5-6f7a-4c8d-9e0f-1a2b3c4d5e6f",
     "name": "Wishlist API(OTUS, Lesson 7)",
-    "description": "Тесты REST API сервиса Wishlist (https://api.wishlist.otus.kartushin.su/swagger-ui/index.html).\n\n
-    Запросы идут по цепочке: регистрация тестового пользователя, логин, создание списка и подарка, проверки, удаление тестовых данных в конце. Порядок запросов менять нельзя, токен и идентификаторы передаются через переменные окружения.\n\nПодробности в docs/test-plan.md и docs/test-report.md.",
+    "description": "Тесты REST API сервиса Wishlist (https://api.wishlist.otus.kartushin.su/swagger-ui/index.html).\n\nЗапросы идут по цепочке: регистрация тестового пользователя, логин, создание списка и подарка, проверки, удаление тестовых данных в конце. Порядок запросов менять нельзя, токен и идентификаторы передаются через переменные окружения.\n\nПодробности в docs/test-plan.md и docs/test-report.md.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

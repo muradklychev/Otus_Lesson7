@@ -1,0 +1,22 @@
+$kind: http-request
+name: 22. Получение подарков списка (позитивный)
+description: Получение всех подарков в списке желаний.
+url: "{{baseUrl}}/api/gifts/wishlist/{{wishListId}}"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 200', () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Ответ содержит созданный подарок (по id)', () => {
+          const body = pm.response.json();
+          // API может вернуть как массив, так и одиночный объект
+          const list = Array.isArray(body) ? body : [body];
+          pm.expect(list.some(g => g.id === pm.environment.get('giftId'))).to.be.true;
+      });
+    language: text/javascript
+order: 3000

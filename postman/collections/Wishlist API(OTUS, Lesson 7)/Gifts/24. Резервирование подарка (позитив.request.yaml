@@ -1,0 +1,19 @@
+$kind: http-request
+name: 24. Резервирование подарка (позитивный)
+description: Переключение (toggle) признака резервирования подарка.
+url: "{{baseUrl}}/api/gifts/{{giftId}}/reserve"
+method: PUT
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Статус-код 200', () => {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test('Признак reserved переключился на true', () => {
+          pm.expect(pm.response.json().reserved).to.eql(true);
+      });
+    language: text/javascript
+order: 5000
