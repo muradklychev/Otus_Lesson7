@@ -1,7 +1,0 @@
-# Use this workspace to collaborate
-workspace:
-  id: 1916e5b4-7276-4e1b-8ba5-0fdc4bbe98e5
-
-localResources:
-  environments:
-    - ../Wishlist.postman_environment.json
